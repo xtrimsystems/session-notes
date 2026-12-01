@@ -70,7 +70,7 @@ The pane background is transparent, so it uses your terminal's own background.
 ## Requirements and limits
 
 - A Claude Code version that supports plugins with hooks modules ("mods"). Developed and tested on 2.1.x, in the terminal only.
-- The pane docks beside the chat in fullscreen mode when the terminal is at least 110 columns wide. In a narrower terminal it shows above the prompt.
+- The pane docks beside the chat in fullscreen mode when the terminal is at least 110 columns wide. In a narrower terminal Claude Code does not open it by itself: type `/notes` and it shows above the prompt. If you then widen the window to 110 columns, it opens by itself.
 - Notes update after each reply, so they can lag one reply behind while a long task is running.
 - Ticket links only appear when the conversation contained the ticket's URL. Otherwise the key shows as plain text.
 - Only pull requests created with `gh pr create` in the session are detected.
