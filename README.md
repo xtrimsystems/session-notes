@@ -13,7 +13,7 @@ A pane beside the chat that shows, in simple words:
 - **Found**, **Decided** and **Done**: what has happened so far.
 - **Ticket and PR links** at the top: ticket keys like `AIP-123` (as a link when the conversation had its URL) and `#444` for pull requests opened with `gh pr create`.
 
-Click any section title to collapse or expand it. The pane opens by itself when a session starts, and `/notes` opens it again if you close it.
+Click any section title to collapse or expand it. The pane opens by itself when a session starts (in a wide enough terminal, see Requirements and limits), and `/notes` opens it again if you close it.
 
 Notes are saved per session. Resume a session with `claude --resume` and the pane comes back with its last notes.
 
@@ -70,7 +70,7 @@ The pane background is transparent, so it uses your terminal's own background.
 ## Requirements and limits
 
 - A Claude Code version that supports plugins with hooks modules ("mods"). Developed and tested on 2.1.x, in the terminal only.
-- The pane docks beside the chat in fullscreen mode when the terminal is at least 110 columns wide. In a narrower terminal Claude Code does not open it by itself: type `/notes` and it shows above the prompt. If you then widen the window to 110 columns, it opens by itself.
+- The pane opens by itself at session start only when the terminal is at least 144 columns wide. In a narrower window it waits: type `/notes` and it opens at any width (docked beside the chat in fullscreen from 110 columns, above the prompt below that). Once you have opened it with `/notes`, it opens by itself from 110 columns, until you close it by hand.
 - Notes update after each reply, so they can lag one reply behind while a long task is running.
 - Ticket links only appear when the conversation contained the ticket's URL. Otherwise the key shows as plain text.
 - Only pull requests created with `gh pr create` in the session are detected.
