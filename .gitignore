@@ -1,0 +1,4 @@
+.claude-plugin/types/
+plugins/session-notes/.claude-plugin/types/
+tsconfig.json
+node_modules/

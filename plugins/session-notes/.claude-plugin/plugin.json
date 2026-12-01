@@ -1,0 +1,38 @@
+{
+    "name": "session-notes",
+    "version": "0.1.0",
+    "description": "A side pane that keeps short notes of each Claude Code session: goal, what was found, decided, done, what is open and what comes next.",
+    "author": {
+        "name": "Victor Sanchez"
+    },
+    "license": "MIT",
+    "repository": "https://github.com/xtrimsystems/session-notes",
+    "homepage": "https://github.com/xtrimsystems/session-notes",
+    "keywords": [
+        "notes",
+        "summary",
+        "context",
+        "sessions",
+        "side-pane",
+        "productivity"
+    ],
+    "types": "./types/index.d.ts",
+    "userConfig": {
+        "theme": {
+            "type": "string",
+            "title": "Theme",
+            "description": "Name of a built-in theme (nord) or of a file in ~/.config/session-notes/themes/<name>.json",
+            "default": "nord"
+        },
+        "mode": {
+            "type": "string",
+            "title": "Light or dark",
+            "description": "Which colors of the theme to use",
+            "default": "dark",
+            "options": [
+                "dark",
+                "light"
+            ]
+        }
+    }
+}

@@ -1,0 +1,11 @@
+{
+    "name": "session-notes",
+    "owner": { "name": "Victor Sanchez" },
+    "plugins": [
+        {
+            "name": "session-notes",
+            "source": "./plugins/session-notes",
+            "description": "A side pane that keeps short notes of each Claude Code session: goal, what was found, decided, done, what is open and what comes next."
+        }
+    ]
+}
