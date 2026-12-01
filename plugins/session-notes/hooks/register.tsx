@@ -182,7 +182,7 @@ export const register: Register = (on, options) => {
         await update($, notes, () => value)
 
         return ran
-    })
+    }).catch(($, e, next) => next(e))
 
     on('ui.render', { component: 'Pane', requestId: PANE }, async ($, e) => {
         const { Box, Text, Button, Link } = $.ui.resolve(e)
