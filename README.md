@@ -33,7 +33,7 @@ To update later: `/plugin marketplace update session-notes`.
 You do not have to ask Claude to write the notes, and Claude does not have to remember to. After each finished reply, the plugin asks one short side question over the same conversation ("update the notes") and saves the answer. Asking the main Claude to maintain notes itself proved unreliable: it forgets when it is busy.
 
 - The side question runs through your own Claude Code session and credentials, at low effort, over the already-cached conversation. It adds a few seconds after each reply (the status line shows "updating notes…") and a small cost. `/usage` shows how much of your total comes from plugins.
-- Notes are stored locally by Claude Code, per session id and per config folder. Notes from your work profile never show up in your personal one.
+- Notes are stored locally by Claude Code, one entry per session id, in a JSON file in its plugin store: `~/.claude/plugins/store/` by default, or the `plugins/store/` folder inside your Claude config folder (`CLAUDE_CONFIG_DIR`) if you use one. Delete a session's entry there to clear its notes.
 - Nothing is sent anywhere except through that side question.
 - It works on Team and Enterprise plans. Their security defaults block plugins from adding text to Claude's instructions, and this plugin does not need to.
 
