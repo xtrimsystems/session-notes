@@ -8,6 +8,12 @@ import type { Palette } from './themes'
 const PANE = 'session-notes'
 const PULL_REQUEST_URL = /https:\/\/[^\s/]+\/[^\s/]+\/[^\s/]+\/pull\/(\d+)/g
 
+const isPullRequestUrl = (url: string | undefined) =>
+    url !== undefined && new RegExp(PULL_REQUEST_URL.source).test(url)
+
+const unique = <T,>(items: T[], keyOf: (item: T) => string) =>
+    items.filter((item, index) => items.findIndex(one => keyOf(one) === keyOf(item)) === index)
+
 const emptyNotes: Notes = {
     startedAs: '',
     goal: '',
@@ -37,7 +43,7 @@ const tickets = (items: unknown): Ticket[] =>
     Array.isArray(items)
         ? items
               .map(item => item as Record<string, unknown>)
-              .filter(item => item && item.key)
+              .filter(item => item && item.key && !isPullRequestUrl(String(item.url ?? '')))
               .map(item => ({
                   key: String(item.key),
                   url: item.url ? String(item.url) : undefined,
@@ -61,7 +67,7 @@ const askForNotes = (current: Notes | null) =>
         'goal: one sentence, what is being worked on now. If the focus really changed, write the new goal; otherwise repeat the current one exactly.',
         'found, decided, open, next: at most 5 short bullets each. Remove bullets that no longer matter, add new ones.',
         'done: what has been finished so far (files changed, things built, tests passing, commits, pushes), at most 8 short bullets. Keep earlier items; merge small ones.',
-        'tickets: only ticket or issue keys the conversation is about (like AIP-123), with the url if it appeared in the conversation, else an empty string. Leave out ones already listed in the current notes.',
+        'tickets: only ticket or issue keys the conversation is about (like AIP-123), with the url if it appeared in the conversation, else an empty string. Never list pull requests here. Leave out ones already listed in the current notes.',
         current
             ? `Current notes:\n${JSON.stringify({ ...current, history: undefined, startedAs: undefined, pullRequests: undefined })}`
             : 'There are no notes yet.',
@@ -166,8 +172,12 @@ export const register: Register = (on, options) => {
         if (!/\bgh\s+pr\s+create\b/.test(e.command) || ran.deny !== undefined || ran.isError) {
             return ran
         }
-        const found: PullRequest[] = [...(ran.text ?? '').matchAll(PULL_REQUEST_URL)].map(
-            match => ({ number: match[1] ?? '', url: match[0] }),
+        const found: PullRequest[] = unique(
+            [...(ran.text ?? '').matchAll(PULL_REQUEST_URL)].map(match => ({
+                number: match[1] ?? '',
+                url: match[0],
+            })),
+            pr => pr.url,
         )
         if (found.length === 0) return ran
         const current = (await read($, notes)) ?? emptyNotes
@@ -226,8 +236,13 @@ export const register: Register = (on, options) => {
             )
 
         const references = [
-            ...value.tickets.map(ticket => ({ label: ticket.key, href: ticket.url })),
-            ...value.pullRequests.map(pr => ({ label: `#${pr.number}`, href: pr.url })),
+            ...value.tickets
+                .filter(ticket => !isPullRequestUrl(ticket.url))
+                .map(ticket => ({ label: ticket.key, href: ticket.url })),
+            ...unique(value.pullRequests, pr => pr.url).map(pr => ({
+                label: `#${pr.number}`,
+                href: pr.url,
+            })),
         ]
 
         return (
