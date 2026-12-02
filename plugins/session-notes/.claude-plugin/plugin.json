@@ -1,6 +1,6 @@
 {
     "name": "session-notes",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "A side pane that keeps short notes of each Claude Code session: goal, what was found, decided, done, what is open and what comes next.",
     "author": {
         "name": "Victor Sanchez"

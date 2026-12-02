@@ -74,6 +74,7 @@ The pane background is transparent, so it uses your terminal's (or the app's) ow
 - Notes update after each reply, so they can lag one reply behind while a long task is running.
 - Ticket links only appear when the conversation contained the ticket's URL. Otherwise the key shows as plain text.
 - Only pull requests created with `gh pr create` in the session are detected.
+- Ticket and PR links show as just the number only in a terminal that Claude Code knows supports clickable links. In one it does not recognize (herdr, tmux), the URL is printed after the number. Set `FORCE_HYPERLINK=1` (in your shell, or under `env` in `settings.json`) and restart Claude Code to fix it.
 
 ## Development
 
