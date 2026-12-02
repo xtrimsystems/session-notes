@@ -46,7 +46,7 @@ Open the plugin's settings from `/plugin`:
 | `theme` | `nord`, or the name of your own theme | `nord` |
 | `mode` | `dark` or `light` | `dark` |
 
-Built-in themes are **Nord dark** and **Nord light**. Pick the mode that matches your terminal; the plugin cannot detect it.
+Built-in themes are **Nord dark** and **Nord light**. Pick the mode that matches your terminal or app; the plugin cannot detect it.
 
 ### Your own theme
 
@@ -65,12 +65,12 @@ Create `~/.config/session-notes/themes/<name>.json`, then set `theme` to `<name>
         }
     }
 
-The pane background is transparent, so it uses your terminal's own background.
+The pane background is transparent, so it uses your terminal's (or the app's) own background.
 
 ## Requirements and limits
 
-- A Claude Code version that supports plugins with hooks modules ("mods"). Developed and tested on 2.1.x, in the terminal only.
-- The pane opens by itself at session start only when the terminal is at least 144 columns wide. In a narrower window it waits: type `/notes` and it opens at any width (docked beside the chat in fullscreen from 110 columns, above the prompt below that). Once you have opened it with `/notes`, it opens by itself from 110 columns, until you close it by hand.
+- A Claude Code version that supports plugins with hooks modules ("mods"). Developed and tested on 2.1.x in the terminal. It also works in the Claude desktop app (Code tab), where you can choose where the pane sits (top, bottom, left or right) and expand it.
+- In the terminal, the pane opens by itself at session start only when the window is at least 144 columns wide. In a narrower window it waits: type `/notes` and it opens at any width (docked beside the chat in fullscreen from 110 columns, above the prompt below that). Once you have opened it with `/notes`, it opens by itself from 110 columns, until you close it by hand.
 - Notes update after each reply, so they can lag one reply behind while a long task is running.
 - Ticket links only appear when the conversation contained the ticket's URL. Otherwise the key shows as plain text.
 - Only pull requests created with `gh pr create` in the session are detected.
